@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>شهريتي | Shahriyati - إدارة الراتب والمصاريف الشهرية</title>
+  <meta name="theme-color" content="#0b1510" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="شهريتي" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #08110d;
+      --bg-forest: #0e1c15;
+      --bg-card: rgba(17, 34, 25, 0.86);
+      --bg-card-elevated: rgba(23, 45, 34, 0.94);
+      --bg-input: rgba(9, 20, 15, 0.85);
+      --border-subtle: rgba(212, 175, 55, 0.16);
+      --border-strong: rgba(212, 175, 55, 0.38);
+      --gold-primary: #d4af37;
+      --gold-light: #f0d575;
+      --gold-dark: #9c7a1c;
+      --gold-glow: rgba(212, 175, 55, 0.22);
+      --text-primary: #f7f4eb;
+      --text-secondary: #b7c2ba;
+      --text-muted: #7c8b82;
+      --emerald-safe: #22c55e;
+      --amber-warn: #f59e0b;
+      --rose-danger: #ef4444;
+      --sky-info: #38bdf8;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.08);
+      --transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.08), transparent 40%),
+        linear-gradient(165deg, #070e0b 0%, #0c1913 48%, #07100c 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 104px;
+    }
+
+    body.lang-fr {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(19, 38, 28, 0.92), rgba(11, 22, 17, 0.94));
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      margin-bottom: 18px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #f3d778, #c89d28 58%, #7f5e10);
+      display: grid;
+      place-items: center;
+      color: #0b140f;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-titles p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-subtle);
+      background: rgba(13, 27, 20, 0.9);
+      color: var(--text-primary);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(25, 48, 36, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+      color: #09130e;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.26);
+    }
+
+    .pill-btn.gold:hover {
+      filter: brightness(1.05);
+    }
+
+    /* Desktop Navigation */
+    .desktop-nav {
+      display: none;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      background: rgba(12, 24, 18, 0.85);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+      backdrop-filter: blur(14px);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+      body {
+        padding-bottom: 36px;
+      }
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+      .app-shell {
+        padding: 22px 28px 44px;
+      }
+    }
+
+    .nav-tab {
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.06));
+      color: var(--gold-light);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(8, 17, 13, 0.94);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+    }
+
+    .mobile-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-nav-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    /* Page Sections */
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(16px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Parallel Salary & Remaining Balance Grid */
+    .parallel-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 820px) {
+      .parallel-hero-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch-btn {
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(14, 29, 21, 0.9));
+      color: var(--gold-light);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .mode-switch-btn:hover {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.12));
+      transform: translateY(-1px);
+    }
+
+    .big-amount {
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.2;
+      margin: 4px 0;
+    }
+
+    .big-amount.balance-safe {
+      color: #4ade80;
+    }
+
+    .big-amount.balance-warn {
+      color: #fbbf24;
+    }
+
+    .big-amount.balance-danger {
+      color: #f87171;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-chip strong {
+      color: var(--text-primary);
+    }
+
+    .countdown-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.11), rgba(9, 20, 15, 0.88));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .countdown-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: var(--transition);
+    }
+
+    .action-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.1));
+      border-color: var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    /* Smart Alert Banner */
+    .smart-alert {
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(16, 35, 25, 0.9);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .smart-alert.safe {
+      border-color: rgba(34, 197, 94, 0.35);
+      background: rgba(20, 83, 45, 0.25);
+      color: #86efac;
+    }
+
+    .smart-alert.warn {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(120, 53, 15, 0.28);
+      color: #fcd34d;
+    }
+
+    .smart-alert.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(127, 29, 29, 0.32);
+      color: #fca5a5;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* Additional Incomes Box */
+    .extra-income-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .item-row {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      transition: var(--transition);
+    }
+
+    .item-row:hover {
+      border-color: rgba(212, 175, 55, 0.24);
+    }
+
+    .item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .item-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 39, 29, 0.9);
+      color: var(--text-primary);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    .icon-btn.danger:hover {
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+
+    .icon-btn.success {
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    /* Charts */
+    .chart-wrap {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .badge-paid {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-unpaid {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-postponed {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-cat {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 6, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #12251b, #0b1610);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-head h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .close-modal-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #142b1f;
+      color: var(--gold-light);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 900px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="brand-mark">د.ج</div>
+        <div class="brand-titles">
+          <h1>
+            <span data-i18n="appName">شهريتي</span>
+            <span style="font-size:0.75rem; color:var(--text-secondary); font-weight:700;">Shahriyati</span>
+          </h1>
+          <p data-i18n="appTagline">تطبيق ذكي لإدارة الراتب والمصاريف الشهرية</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="langToggleBtn" onclick="toggleLanguage()">
+          <span id="langBadgeText">FR</span>
+        </button>
+        <button type="button" class="pill-btn gold" onclick="openExpenseModal()">
+          <span>+</span>
+          <span data-i18n="addExpenseShort">مصروف</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-tab active" data-page="home" onclick="switchPage('home')">
+        <span data-i18n="navHome">الرئيسية</span>
+      </button>
+      <button type="button" class="nav-tab" data-page="expenses" onclick="switchPage('expenses')">
+        <span data-i18n="navExpenses">المصاريف</span>
+      </button>
+      <button type="button" class="nav-tab" data-page="recurring" onclick="switchPage('recurring')">
+        <span data-i18n="navRecurring">الالتزامات المتكررة</span>
+      </button>
+      <button type="button" class="nav-tab" data-page="savings" onclick="switchPage('savings')">
+        <span data-i18n="navSavings">الادخار</span>
+      </button>
+      <button type="button" class="nav-tab" data-page="reports" onclick="switchPage('reports')">
+        <span data-i18n="navReports">التقارير</span>
+      </button>
+      <button type="button" class="nav-tab" data-page="settings" onclick="switchPage('settings')">
+        <span data-i18n="navSettings">الإعدادات</span>
+      </button>
+    </nav>
+
+    <!-- 1. HOME PAGE -->
+    <section id="page-home" class="page-section active">
+      <div id="smartAlertBanner" class="smart-alert safe">
+        <span id="smartAlertText">--</span>
+        <span id="smartAlertBadge" class="badge badge-paid">--</span>
+      </div>
+
+      <!-- Parallel Salary Card & Remaining Balance Card -->
+      <div class="parallel-hero-grid">
+        <!-- Salary & Extra Income Card -->
+        <div class="card hero-panel">
+          <div>
+            <div class="hero-top-row">
+              <span class="card-title" data-i18n="salaryAndIncomes">الراتب الشهري والمداخيل</span>
+              <button type="button" class="mode-switch-btn" id="homeBudgetModeBtn" onclick="toggleBudgetMethod()">
+                <span id="homeBudgetModeLabel">--</span>
+                <span>⇄</span>
+              </button>
+            </div>
+
+            <div class="card-subtitle" style="margin-top:6px;" data-i18n="totalMonthlyIncome">إجمالي الدخل الشهري</div>
+            <div class="big-amount tabular-nums" id="homeTotalIncome">0 د.ج</div>
+
+            <div class="meta-chips">
+              <div class="meta-chip">
+                <span data-i18n="baseSalaryLabel">الراتب الأساسي:</span>
+                <strong class="tabular-nums" id="homeBaseSalary">0 د.ج</strong>
+              </div>
+              <div class="meta-chip">
+                <span data-i18n="extraIncomeLabel">مداخيل إضافية:</span>
+                <strong class="tabular-nums" id="homeExtraIncome">+0 د.ج</strong>
+              </div>
+              <div class="meta-chip">
+                <span data-i18n="nextPaydayLabel">موعد الراتب القادم:</span>
+                <strong id="homeNextPayday">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown-box">
+            <div>
+              <div class="card-subtitle" data-i18n="daysRemainingTitle">الأيام المتبقية حتى الراتب القادم</div>
+              <div class="card-subtitle" id="homePaydayDayInfo">--</div>
+            </div>
+            <div class="countdown-num tabular-nums" id="homeDaysRemaining">0</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn primary" onclick="openSalaryModal()">
+              <span data-i18n="editSalaryBtn">تعديل الراتب</span>
+            </button>
+            <button type="button" class="action-btn" onclick="openExtraIncomeModal()">
+              <span>+</span>
+              <span data-i18n="addExtraIncomeBtn">مدخول إضافي</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Parallel Remaining Balance Card -->
+        <div class="card hero-panel">
+          <div>
+            <div class="hero-top-row">
+              <span class="card-title" data-i18n="remainingBalanceCardTitle">الرصيد المتبقي</span>
+              <span class="badge badge-cat tabular-nums" id="homeRemainingRatioBadge">0%</span>
+            </div>
+
+            <div class="card-subtitle" style="margin-top:6px;" id="homeBalanceFormulaLabel">--</div>
+            <div class="big-amount balance-safe tabular-nums" id="homeRemainingBalance">0 د.ج</div>
+
+            <div class="meta-chips" id="homeMethodBreakdownChips"></div>
+          </div>
+
+          <div class="countdown-box">
+            <div>
+              <div class="card-subtitle" data-i18n="suggestedDailyLimit">الحد اليومي المقترح للصرف</div>
+              <div class="card-subtitle">
+                <span data-i18n="avgDailySpendLabel">متوسط الإنفاق اليومي:</span>
+                <strong class="tabular-nums" id="homeAvgDailySpend">0 د.ج</strong>
+              </div>
+            </div>
+            <div class="countdown-num tabular-nums" id="homeSuggestedDaily">0 د.ج</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn primary" onclick="openExpenseModal()">
+              <span>+</span>
+              <span data-i18n="addExpenseBtn">إضافة مصروف</span>
+            </button>
+            <button type="button" class="action-btn" onclick="switchPage('reports')">
+              <span data-i18n="viewReportsBtn">عرض التقارير</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="monthExpensesKpi">مصاريف الشهر</span>
+          <span class="kpi-value tabular-nums" id="kpiMonthExpenses">0 د.ج</span>
+          <span class="kpi-sub">
+            <span data-i18n="todayExpensesLabel">اليوم:</span>
+            <strong class="tabular-nums" id="kpiTodayExpenses">0 د.ج</strong>
+          </span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="monthSavingsKpi">ادخار الشهر</span>
+          <span class="kpi-value tabular-nums" id="kpiMonthSavings">0 د.ج</span>
+          <span class="kpi-sub">
+            <span data-i18n="totalSavingsLabel">الإجمالي:</span>
+            <strong class="tabular-nums" id="kpiTotalSavings">0 د.ج</strong>
+          </span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="upcomingCommitmentsKpi">التزامات غير مدفوعة</span>
+          <span class="kpi-value tabular-nums" id="kpiUnpaidCommitments">0 د.ج</span>
+          <span class="kpi-sub" id="kpiUnpaidCount">0</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="activeBudgetSystemKpi">نظام الميزانية النشط</span>
+          <span class="kpi-value" id="kpiBudgetMethodName">--</span>
+          <span class="kpi-sub" id="kpiBudgetMethodHint">--</span>
+        </div>
+      </div>
+
+      <!-- Additional Incomes Management Box on Home -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="extraIncomesSectionTitle">المداخيل الإضافية للشهر</div>
+            <div class="card-subtitle" data-i18n="extraIncomesSectionSub">إضافة وتعديل وحذف المداخيل الإضافية وتأثيرها المباشر على الرصيد</div>
+          </div>
+          <button type="button" class="pill-btn gold" onclick="openExtraIncomeModal()">
+            <span>+</span>
+            <span data-i18n="addExtraIncomeBtn">مدخول إضافي</span>
+          </button>
+        </div>
+        <div id="homeExtraIncomesList" class="extra-income-list"></div>
+      </div>
+
+      <!-- Charts & Recent Expenses -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" data-i18n="overviewChartTitle">ملخص الميزانية والمصاريف</div>
+              <div class="card-subtitle" data-i18n="overviewChartSub">مقارنة الدخل والمصاريف والادخار والالتزامات</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="homeOverviewChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" data-i18n="recentExpensesTitle">أحدث المصاريف المسجلة</div>
+              <div class="card-subtitle" data-i18n="recentExpensesSub">آخر العمليات المضافة هذا الشهر</div>
+            </div>
+            <button type="button" class="pill-btn" onclick="switchPage('expenses')" data-i18n="viewAllBtn">عرض الكل</button>
+          </div>
+          <div id="homeRecentExpensesList" class="extra-income-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPENSES PAGE -->
+    <section id="page-expenses" class="page-section">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="expensesPageTitle">إدارة المصاريف</div>
+            <div class="card-subtitle" data-i18n="expensesPageSub">إضافة وتعديل وحذف وتصفية المصاريف حسب التصنيف أو البحث</div>
+          </div>
+          <button type="button" class="pill-btn gold" onclick="openExpenseModal()">
+            <span>+</span>
+            <span data-i18n="addExpenseBtn">إضافة مصروف</span>
+          </button>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="totalMonthlyExpenses">مجموع مصاريف الشهر</span>
+            <span class="kpi-value tabular-nums" id="expPageMonthTotal">0 د.ج</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="totalDailyExpenses">مجموع مصاريف اليوم</span>
+            <span class="kpi-value tabular-nums" id="expPageTodayTotal">0 د.ج</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="filteredExpensesCount">عدد العمليات المعروضة</span>
+            <span class="kpi-value tabular-nums" id="expPageCount">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="filteredExpensesSum">مجموع العمليات المعروضة</span>
+            <span class="kpi-value tabular-nums" id="expPageFilteredSum">0 د.ج</span>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" data-i18n="searchExpensesLabel">بحث في المصاريف أو الملاحظات</label>
+            <input type="text" id="expenseSearchInput" class="form-control" oninput="renderExpensesPage()" placeholder="..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="filterCategoryLabel">التصنيف</label>
+            <select id="expenseCategoryFilter" class="form-select" onchange="renderExpensesPage()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="expensesFullList" class="extra-income-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. RECURRING COMMITMENTS PAGE -->
+    <section id="page-recurring" class="page-section">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="recurringPageTitle">الالتزامات والمصاريف المتكررة</div>
+            <div class="card-subtitle" data-i18n="recurringPageSub">يُسجّل المصروف في المصاريف الفعلية فقط بعد تأكيد الدفع مع توليد الدورة التالية تلقائياً</div>
+          </div>
+          <button type="button" class="pill-btn gold" onclick="openRecurringModal()">
+            <span>+</span>
+            <span data-i18n="addRecurringBtn">التزام متكرر جديد</span>
+          </button>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:0;">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="unpaidRecurringLabel">غير مدفوعة</span>
+            <span class="kpi-value tabular-nums" id="recUnpaidTotal">0 د.ج</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="postponedRecurringLabel">مؤجلة</span>
+            <span class="kpi-value tabular-nums" id="recPostponedTotal">0 د.ج</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="paidRecurringLabel">مدفوعة هذا الشهر</span>
+            <span class="kpi-value tabular-nums" id="recPaidTotal">0 د.ج</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="activeRecurringCount">عدد الالتزامات</span>
+            <span class="kpi-value tabular-nums" id="recCountTotal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="recurringList" class="extra-income-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. SAVINGS PAGE -->
+    <section id="page-savings" class="page-section">
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" data-i18n="savingsGoalCardTitle">هدف الادخار الشهري</div>
+              <div class="card-subtitle" data-i18n="savingsGoalCardSub">تحديد الهدف الشهري ومتابعة نسبة الإنجاز</div>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2" style="margin-bottom:14px;">
+            <div class="form-group">
+              <label class="form-label" data-i18n="monthlySavingsGoalInput">الهدف الشهري (د.ج)</label>
+              <input type="number" min="0" step="100" id="savingsGoalInput" class="form-control tabular-nums" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="addSavingsAmountInput">إضافة مبلغ مدخر (د.ج)</label>
+              <input type="number" min="0" step="100" id="savingsAddInput" class="form-control tabular-nums" />
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:16px;">
+            <button type="button" class="action-btn primary" onclick="saveMonthlySavingsGoal()">
+              <span data-i18n="saveGoalBtn">حفظ الهدف الشهري</span>
+            </button>
+            <button type="button" class="action-btn" onclick="addSavingsContribution()">
+              <span>+</span>
+              <span data-i18n="addSavingsBtn">إضافة للادخار</span>
+            </button>
+          </div>
+
+          <div class="countdown-box" style="flex-direction:column; align-items:stretch; gap:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:800;">
+              <span data-i18n="goalProgressLabel">نسبة تحقيق الهدف الشهري</span>
+              <span class="tabular-nums" id="savingsProgressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="savingsProgressBar" style="width:0%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+              <span>
+                <span data-i18n="savedThisMonthLabel">مدخر هذا الشهر:</span>
+                <strong class="tabular-nums" id="savingsMonthSavedText">0 د.ج</strong>
+              </span>
+              <span>
+                <span data-i18n="targetLabel">الهدف:</span>
+                <strong class="tabular-nums" id="savingsGoalTargetText">0 د.ج</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" data-i18n="totalSavingsSummaryTitle">إجمالي المدخرات وسجل الإيداعات</div>
+              <div class="card-subtitle" data-i18n="totalSavingsSummarySub">متابعة الرصيد التراكمي للمدخرات</div>
+            </div>
+          </div>
+
+          <div class="big-amount tabular-nums" id="savingsGrandTotal" style="margin-bottom:12px;">0 د.ج</div>
+          <div id="savingsEntriesList" class="extra-income-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REPORTS PAGE -->
+    <section id="page-reports" class="page-section">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="reportsPageTitle">التقارير المالية والتصدير</div>
+            <div class="card-subtitle" data-i18n="reportsPageSub">تقارير يومية وشهرية وسنوية مع إمكانية التصدير</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="pill-btn gold" onclick="exportReportCSV()">
+              <span data-i18n="exportCsvBtn">تصدير CSV</span>
+            </button>
+            <button type="button" class="pill-btn" onclick="exportBackupJSON()">
+              <span data-i18n="exportJsonBtn">نسخة JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid cols-3" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="reportPeriodLabel">فترة التقرير</label>
+            <select id="reportPeriodSelect" class="form-select" onchange="renderReportsPage()">
+              <option value="daily" data-i18n="periodDaily">يومي</option>
+              <option value="monthly" selected data-i18n="periodMonthly">شهري</option>
+              <option value="yearly" data-i18n="periodYearly">سنوي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="reportDateLabel">التاريخ المرجعي</label>
+            <input type="date" id="reportDateInput" class="form-control" onchange="renderReportsPage()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="reportSummaryMetric">إجمالي مصاريف الفترة</label>
+            <div class="form-control tabular-nums" id="reportPeriodExpensesTotal" style="font-weight:900; color:var(--gold-light);">0 د.ج</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="categoryBreakdownTitle">توزيع المصاريف حسب التصنيف</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="reportsCategoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="reportDetailsListTitle">تفاصيل العمليات ضمن الفترة</div>
+          </div>
+          <div id="reportTransactionsList" class="extra-income-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SETTINGS PAGE -->
+    <section id="page-settings" class="page-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" data-i18n="settingsGeneralTitle">إعدادات الراتب والميزانية</div>
+              <div class="card-subtitle" data-i18n="settingsGeneralSub">اللغة، العملة، طريقة الميزانية، وتاريخ الراتب</div>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="form-group">
+              <label class="form-label" data-i18n="settingsLangLabel">اللغة</label>
+              <select id="settingsLangSelect" class="form-select" onchange="applySettingsFromForm()">
+                <option value="ar">العربية (AR)</option>
+                <option value="fr">Français (FR)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="settingsCurrencyLabel">العملة الأساسية</label>
+              <input type="text" class="form-control" value="الدينار الجزائري (DZD / د.ج)" disabled />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="settingsSalaryInput">الراتب الشهري الأساسي (د.ج)</label>
+              <input type="number" min="0" step="100" id="settingsSalaryInput" class="form-control tabular-nums" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="settingsPaydayInput">يوم استلام الراتب (1 - 31)</label>
+              <input type="number" min="1" max="31" id="settingsPaydayInput" class="form-control tabular-nums" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:12px;">
+            <label class="form-label" data-i18n="settingsBudgetMethodLabel">طريقة الميزانية</label>
+            <select id="settingsBudgetMethodSelect" class="form-select" onchange="toggleSplitInputsVisibility()">
+              <option value="remaining" data-i18n="methodRemainingName">طريقة الرصيد المتبقي</option>
+              <option value="split" data-i18n="methodSplitName">طريقة تقسيم الراتب</option>
+            </select>
+          </div>
+
+          <div id="splitRatiosBox" class="form-grid cols-3" style="margin-top:12px; display:none;">
+            <div class="form-group">
+              <label class="form-label" data-i18n="splitExpensesPct">نسبة المصاريف (%)</label>
+              <input type="number" min="0" max="100" id="splitExpensesInput" class="form-control tabular-nums" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="splitSavingsPct">نسبة الادخار (%)</label>
+              <input type="number" min="0" max="100" id="splitSavingsInput" class="form-control tabular-nums" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="splitCommitmentsPct">نسبة الالتزامات (%)</label>
+              <input type="number" min="0" max="100" id="splitCommitmentsInput" class="form-control tabular-nums" />
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button type="button" class="action-btn primary" style="width:100%;" onclick="applySettingsFromForm()">
+              <span data-i18n="saveSettingsBtn">حفظ الإعدادات</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" data-i18n="settingsDataTitle">إدارة البيانات والنسخ الاحتياطي</div>
+              <div class="card-subtitle" data-i18n="settingsDataSub">استيراد نسخة محفوظة أو تصفير البيانات</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" data-i18n="importJsonLabel">استيراد ملف نسخة احتياطية (JSON)</label>
+            <input type="file" accept=".json,application/json" class="form-control" onchange="importBackupJSON(event)" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn" onclick="exportBackupJSON()">
+              <span data-i18n="exportJsonBtn">نسخة JSON</span>
+            </button>
+            <button type="button" class="action-btn" style="border-color:rgba(239,68,68,0.4); color:#fca5a5;" onclick="resetAllData()">
+              <span data-i18n="resetAllBtn">تصفير البيانات</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" data-page="home" onclick="switchPage('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span data-i18n="navHomeShort">الرئيسية</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-page="expenses" onclick="switchPage('expenses')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span data-i18n="navExpensesShort">المصاريف</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-page="recurring" onclick="switchPage('recurring')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      <span data-i18n="navRecurringShort">الالتزامات</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-page="savings" onclick="switchPage('savings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/></svg>
+      <span data-i18n="navSavingsShort">الادخار</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-page="reports" onclick="switchPage('reports')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span data-i18n="navReportsShort">التقارير</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-page="settings" onclick="switchPage('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="navSettingsShort">الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Edit Salary & Payday -->
+  <div id="salaryModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'salaryModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="editSalaryModalTitle">تعديل الراتب الشهري وموعد الاستلام</h3>
+        <button type="button" class="close-modal-btn" onclick="closeModal('salaryModal')">&times;</button>
+      </div>
+      <form onsubmit="saveSalaryModal(event)">
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" data-i18n="baseSalaryLabel">الراتب الأساسي (د.ج)</label>
+            <input type="number" min="0" step="100" id="modalSalaryInput" class="form-control tabular-nums" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="settingsPaydayInput">يوم استلام الراتب (1 - 31)</label>
+            <input type="number" min="1" max="31" id="modalPaydayInput" class="form-control tabular-nums" required />
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="pill-btn" onclick="closeModal('salaryModal')" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="pill-btn gold" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Extra Income -->
+  <div id="extraIncomeModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'extraIncomeModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="extraIncomeModalTitle">إضافة مدخول إضافي</h3>
+        <button type="button" class="close-modal-btn" onclick="closeModal('extraIncomeModal')">&times;</button>
+      </div>
+      <form onsubmit="saveExtraIncomeModal(event)">
+        <input type="hidden" id="extraIncomeEditId" />
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" data-i18n="incomeSourceLabel">مصدر المدخول الإضافي</label>
+            <input type="text" id="extraIncomeTitleInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="amountLabel">المبلغ (د.ج)</label>
+            <input type="number" min="1" step="1" id="extraIncomeAmountInput" class="form-control tabular-nums" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="dateLabel">التاريخ</label>
+            <input type="date" id="extraIncomeDateInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="notesLabel">ملاحظات</label>
+            <input type="text" id="extraIncomeNoteInput" class="form-control" />
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="pill-btn" onclick="closeModal('extraIncomeModal')" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="pill-btn gold" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Expense -->
+  <div id="expenseModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'expenseModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="expenseModalTitle">إضافة مصروف جديد</h3>
+        <button type="button" class="close-modal-btn" onclick="closeModal('expenseModal')">&times;</button>
+      </div>
+      <form onsubmit="saveExpenseModal(event)">
+        <input type="hidden" id="expenseEditId" />
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" data-i18n="amountLabel">المبلغ (د.ج)</label>
+            <input type="number" min="1" step="1" id="expenseAmountInput" class="form-control tabular-nums" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="categoryLabel">التصنيف</label>
+            <select id="expenseCategoryInput" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="dateLabel">التاريخ</label>
+            <input type="date" id="expenseDateInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="notesLabel">ملاحظات</label>
+            <input type="text" id="expenseNoteInput" class="form-control" />
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="pill-btn" onclick="closeModal('expenseModal')" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="pill-btn gold" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Recurring Commitment -->
+  <div id="recurringModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'recurringModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="recurringModalTitle">التزام متكرر جديد</h3>
+        <button type="button" class="close-modal-btn" onclick="closeModal('recurringModal')">&times;</button>
+      </div>
+      <form onsubmit="saveRecurringModal(event)">
+        <input type="hidden" id="recurringEditId" />
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label class="form-label" data-i18n="recurringNameLabel">عنوان الالتزام (إيجار، كهرباء...)</label>
+            <input type="text" id="recurringTitleInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="amountLabel">المبلغ (د.ج)</label>
+            <input type="number" min="1" step="1" id="recurringAmountInput" class="form-control tabular-nums" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="categoryLabel">التصنيف</label>
+            <select id="recurringCategoryInput" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="frequencyLabel">التكرار</label>
+            <select id="recurringFrequencyInput" class="form-select">
+              <option value="weekly" data-i18n="freqWeekly">أسبوعي</option>
+              <option value="monthly" selected data-i18n="freqMonthly">شهري</option>
+              <option value="yearly" data-i18n="freqYearly">سنوي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="dueDateLabel">تاريخ الاستحقاق</label>
+            <input type="date" id="recurringDueDateInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="statusLabel">الحالة</label>
+            <select id="recurringStatusInput" class="form-select">
+              <option value="unpaid" data-i18n="statusUnpaid">غير مدفوع</option>
+              <option value="postponed" data-i18n="statusPostponed">مؤجل</option>
+              <option value="paid" data-i18n="statusPaid">مدفوع</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="pill-btn" onclick="closeModal('recurringModal')" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="pill-btn gold" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">--</div>
+
+  <script>
+    const STORAGE_KEY = 'shahriyati_v2_data';
+
+    const CATEGORIES = [
+      { id: 'food', ar: 'الطعام والتسوق', fr: 'Alimentation & Courses' },
+      { id: 'transport', ar: 'النقل والوقود', fr: 'Transport & Carburant' },
+      { id: 'housing', ar: 'السكن والإيجار', fr: 'Logement & Loyer' },
+      { id: 'utilities', ar: 'الكهرباء والماء', fr: 'Électricité & Eau' },
+      { id: 'internet', ar: 'الإنترنت والهاتف', fr: 'Internet & Téléphone' },
+      { id: 'health', ar: 'الصحة', fr: 'Santé' },
+      { id: 'clothes', ar: 'الملابس', fr: 'Vêtements' },
+      { id: 'entertainment', ar: 'الترفيه', fr: 'Loisirs' },
+      { id: 'other', ar: 'مصاريف أخرى', fr: 'Autres dépenses' }
+    ];
+
+    const I18N = {
+      ar: {
+        appName: 'شهريتي',
+        appTagline: 'تطبيق ذكي لإدارة الراتب والمصاريف الشهرية',
+        addExpenseShort: 'مصروف',
+        navHome: 'الرئيسية',
+        navExpenses: 'المصاريف',
+        navRecurring: 'الالتزامات المتكررة',
+        navSavings: 'الادخار',
+        navReports: 'التقارير',
+        navSettings: 'الإعدادات',
+        navHomeShort: 'الرئيسية',
+        navExpensesShort: 'المصاريف',
+        navRecurringShort: 'الالتزامات',
+        navSavingsShort: 'الادخار',
+        navReportsShort: 'التقارير',
+        navSettingsShort: 'الإعدادات',
+        salaryAndIncomes: 'الراتب الشهري والمداخيل',
+        totalMonthlyIncome: 'إجمالي الدخل الشهري',
+        baseSalaryLabel: 'الراتب الأساسي:',
+        extraIncomeLabel: 'مداخيل إضافية:',
+        nextPaydayLabel: 'موعد الراتب القادم:',
+        daysRemainingTitle: 'الأيام المتبقية حتى الراتب القادم',
+        daysSuffix: 'يوم',
+        editSalaryBtn: 'تعديل الراتب',
+        addExtraIncomeBtn: 'مدخول إضافي',
+        remainingBalanceCardTitle: 'الرصيد المتبقي',
+        suggestedDailyLimit: 'الحد اليومي المقترح للصرف',
+        avgDailySpendLabel: 'متوسط الإنفاق اليومي:',
+        addExpenseBtn: 'إضافة مصروف',
+        viewReportsBtn: 'عرض التقارير',
+        monthExpensesKpi: 'مصاريف الشهر',
+        todayExpensesLabel: 'اليوم:',
+        monthSavingsKpi: 'ادخار الشهر',
+        totalSavingsLabel: 'الإجمالي:',
+        upcomingCommitmentsKpi: 'التزامات غير مدفوعة',
+        activeBudgetSystemKpi: 'نظام الميزانية النشط',
+        methodRemainingName: 'طريقة الرصيد المتبقي',
+        methodSplitName: 'طريقة تقسيم الراتب',
+        methodRemainingHint: 'الدخل − المصاريف − الالتزامات غير المدفوعة',
+        methodSplitHint: 'تقسيم الراتب حسب النسب المحددة',
+        formulaRemaining: 'المعادلة: إجمالي الدخل − مصاريف الشهر − الالتزامات غير المدفوعة',
+        formulaSplit: 'المعادلة: مخصص المصاريف حسب النسبة − مصاريف الشهر',
+        splitAllocationChip: 'مخصص المصاريف:',
+        splitSavingsChip: 'مخصص الادخار:',
+        splitCommitmentsChip: 'مخصص الالتزامات:',
+        extraIncomesSectionTitle: 'المداخيل الإضافية للشهر',
+        extraIncomesSectionSub: 'إضافة وتعديل وحذف المداخيل الإضافية وتأثيرها المباشر على الرصيد',
+        overviewChartTitle: 'ملخص الميزانية والمصاريف',
+        overviewChartSub: 'مقارنة الدخل والمصاريف والادخار والالتزامات',
+        recentExpensesTitle: 'أحدث المصاريف المسجلة',
+        recentExpensesSub: 'آخر العمليات المضافة هذا الشهر',
+        viewAllBtn: 'عرض الكل',
+        expensesPageTitle: 'إدارة المصاريف',
+        expensesPageSub: 'إضافة وتعديل وحذف وتصفية المصاريف حسب التصنيف أو البحث',
+        totalMonthlyExpenses: 'مجموع مصاريف الشهر',
+        totalDailyExpenses: 'مجموع مصاريف اليوم',
+        filteredExpensesCount: 'عدد العمليات المعروضة',
+        filteredExpensesSum: 'مجموع العمليات المعروضة',
+        searchExpensesLabel: 'بحث في المصاريف أو الملاحظات',
+        filterCategoryLabel: 'التصنيف',
+        allCategories: 'جميع التصنيفات',
+        recurringPageTitle: 'الالتزامات والمصاريف المتكررة',
+        recurringPageSub: 'يُسجّل المصروف في المصاريف الفعلية فقط بعد تأكيد الدفع مع توليد الدورة التالية تلقائياً',
+        addRecurringBtn: 'التزام متكرر جديد',
+        unpaidRecurringLabel: 'غير مدفوعة',
+        postponedRecurringLabel: 'مؤجلة',
+        paidRecurringLabel: 'مدفوعة هذا الشهر',
+        activeRecurringCount: 'عدد الالتزامات',
+        savingsGoalCardTitle: 'هدف الادخار الشهري',
+        savingsGoalCardSub: 'تحديد الهدف الشهري ومتابعة نسبة الإنجاز',
+        monthlySavingsGoalInput: 'الهدف الشهري (د.ج)',
+        addSavingsAmountInput: 'إضافة مبلغ مدخر (د.ج)',
+        saveGoalBtn: 'حفظ الهدف الشهري',
+        addSavingsBtn: 'إضافة للادخار',
+        goalProgressLabel: 'نسبة تحقيق الهدف الشهري',
+        savedThisMonthLabel: 'مدخر هذا الشهر:',
+        targetLabel: 'الهدف:',
+        totalSavingsSummaryTitle: 'إجمالي المدخرات وسجل الإيداعات',
+        totalSavingsSummarySub: 'متابعة الرصيد التراكمي للمدخرات',
+        reportsPageTitle: 'التقارير المالية والتصدير',
+        reportsPageSub: 'تقارير يومية وشهرية وسنوية مع إمكانية التصدير',
+        exportCsvBtn: 'تصدير CSV',
+        exportJsonBtn: 'نسخة JSON',
+        reportPeriodLabel: 'فترة التقرير',
+        periodDaily: 'يومي',
+        periodMonthly: 'شهري',
+        periodYearly: 'سنوي',
+        reportDateLabel: 'التاريخ المرجعي',
+        reportSummaryMetric: 'إجمالي مصاريف الفترة',
+        categoryBreakdownTitle: 'توزيع المصاريف حسب التصنيف',
+        reportDetailsListTitle: 'تفاصيل العمليات ضمن الفترة',
+        settingsGeneralTitle: 'إعدادات الراتب والميزانية',
+        settingsGeneralSub: 'اللغة، العملة، طريقة الميزانية، وتاريخ الراتب',
+        settingsLangLabel: 'اللغة',
+        settingsCurrencyLabel: 'العملة الأساسية',
+        settingsSalaryInput: 'الراتب الشهري الأساسي (د.ج)',
+        settingsPaydayInput: 'يوم استلام الراتب (1 - 31)',
+        settingsBudgetMethodLabel: 'طريقة الميزانية',
+        splitExpensesPct: 'نسبة المصاريف (%)',
+        splitSavingsPct: 'نسبة الادخار (%)',
+        splitCommitmentsPct: 'نسبة الالتزامات (%)',
+        saveSettingsBtn: 'حفظ الإعدادات',
+        settingsDataTitle: 'إدارة البيانات والنسخ الاحتياطي',
+        settingsDataSub: 'استيراد نسخة محفوظة أو تصفير البيانات',
+        importJsonLabel: 'استيراد ملف نسخة احتياطية (JSON)',
+        resetAllBtn: 'تصفير البيانات',
+        editSalaryModalTitle: 'تعديل الراتب الشهري وموعد الاستلام',
+        addExtraIncomeModalTitle: 'إضافة مدخول إضافي',
+        editExtraIncomeModalTitle: 'تعديل مدخول إضافي',
+        addExpenseModalTitle: 'إضافة مصروف جديد',
+        editExpenseModalTitle: 'تعديل مصروف',
+        addRecurringModalTitle: 'التزام متكرر جديد',
+        editRecurringModalTitle: 'تعديل التزام متكرر',
+        incomeSourceLabel: 'مصدر المدخول الإضافي',
+        amountLabel: 'المبلغ (د.ج)',
+        dateLabel: 'التاريخ',
+        notesLabel: 'ملاحظات',
+        categoryLabel: 'التصنيف',
+        recurringNameLabel: 'عنوان الالتزام (إيجار، كهرباء...)',
+        frequencyLabel: 'التكرار',
+        freqWeekly: 'أسبوعي',
+        freqMonthly: 'شهري',
+        freqYearly: 'سنوي',
+        dueDateLabel: 'تاريخ الاستحقاق',
+        statusLabel: 'الحالة',
+        statusUnpaid: 'غير مدفوع',
+        statusPostponed: 'مؤجل',
+        statusPaid: 'مدفوع',
+        cancelBtn: 'إلغاء',
+        saveBtn: 'حفظ',
+        editBtn: 'تعديل',
+        deleteBtn: 'حذف',
+        confirmPayBtn: 'تأكيد الدفع',
+        postponeBtn: 'تأجيل',
+        emptyData: 'لا توجد بيانات مسجلة حالياً',
+        alertSafe: 'ميزانيتك تحت السيطرة ضمن المعدل الآمن.',
+        alertWarn: 'تنبيه: اقتربت من حدود الميزانية المتاحة لهذا الشهر.',
+        alertDanger: 'تحذير: تم تجاوز الميزانية المتاحة! راجع مصاريفك والتزاماتك.',
+        toastSaved: 'تم الحفظ بنجاح',
+        toastDeleted: 'تم الحذف بنجاح',
+        toastPaidAndNext: 'تم تأكيد الدفع وتسجيل المصروف وتوليد الاستحقاق القادم',
+        toastReset: 'تمت تصفية جميع البيانات',
+        chartIncome: 'إجمالي الدخل',
+        chartExpenses: 'المصاريف',
+        chartSavings: 'ادخار الشهر',
+        chartCommitments: 'التزامات مستحقة'
+      },
+      fr: {
+        appName: 'شهريتي',
+        appTagline: 'Application intelligente de gestion du salaire et des dépenses',
+        addExpenseShort: 'Dépense',
+        navHome: 'Accueil',
+        navExpenses: 'Dépenses',
+        navRecurring: 'Récurrences',
+        navSavings: 'Épargne',
+        navReports: 'Rapports',
+        navSettings: 'Paramètres',
+        navHomeShort: 'Accueil',
+        navExpensesShort: 'Dépenses',
+        navRecurringShort: 'Factures',
+        navSavingsShort: 'Épargne',
+        navReportsShort: 'Rapports',
+        navSettingsShort: 'Réglages',
+        salaryAndIncomes: 'Salaire mensuel & revenus',
+        totalMonthlyIncome: 'Revenu mensuel total',
+        baseSalaryLabel: 'Salaire de base :',
+        extraIncomeLabel: 'Revenus supplémentaires :',
+        nextPaydayLabel: 'Prochaine paie :',
+        daysRemainingTitle: 'Jours restants avant la prochaine paie',
+        daysSuffix: 'j',
+        editSalaryBtn: 'Modifier le salaire',
+        addExtraIncomeBtn: 'Revenu supp.',
+        remainingBalanceCardTitle: 'Solde restant',
+        suggestedDailyLimit: 'Limite journalière suggérée',
+        avgDailySpendLabel: 'Moyenne journalière :',
+        addExpenseBtn: 'Ajouter dépense',
+        viewReportsBtn: 'Voir rapports',
+        monthExpensesKpi: 'Dépenses du mois',
+        todayExpensesLabel: 'Aujourd’hui :',
+        monthSavingsKpi: 'Épargne du mois',
+        totalSavingsLabel: 'Total :',
+        upcomingCommitmentsKpi: 'Factures non payées',
+        activeBudgetSystemKpi: 'Système de budget actif',
+        methodRemainingName: 'Méthode du solde restant',
+        methodSplitName: 'Méthode de répartition (%)',
+        methodRemainingHint: 'Revenus − Dépenses − Factures non payées',
+        methodSplitHint: 'Répartition selon vos pourcentages',
+        formulaRemaining: 'Formule : Revenu total − Dépenses du mois − Factures non payées',
+        formulaSplit: 'Formule : Budget dépenses (%) − Dépenses du mois',
+        splitAllocationChip: 'Budget dépenses :',
+        splitSavingsChip: 'Part épargne :',
+        splitCommitmentsChip: 'Part engagements :',
+        extraIncomesSectionTitle: 'Revenus supplémentaires du mois',
+        extraIncomesSectionSub: 'Ajouter, modifier ou supprimer vos revenus additionnels',
+        overviewChartTitle: 'Aperçu budget & dépenses',
+        overviewChartSub: 'Comparaison revenus, dépenses, épargne et engagements',
+        recentExpensesTitle: 'Dernières dépenses enregistrées',
+        recentExpensesSub: 'Opérations récentes de ce mois',
+        viewAllBtn: 'Tout voir',
+        expensesPageTitle: 'Gestion des dépenses',
+        expensesPageSub: 'Ajouter, modifier, supprimer et filtrer vos dépenses',
+        totalMonthlyExpenses: 'Total dépenses du mois',
+        totalDailyExpenses: 'Total dépenses du jour',
+        filteredExpensesCount: 'Opérations affichées',
+        filteredExpensesSum: 'Montant affiché',
+        searchExpensesLabel: 'Rechercher une dépense ou note',
+        filterCategoryLabel: 'Catégorie',
+        allCategories: 'Toutes les catégories',
+        recurringPageTitle: 'Charges & dépenses récurrentes',
+        recurringPageSub: 'Enregistrée en dépense réelle uniquement après confirmation du paiement',
+        addRecurringBtn: 'Nouvelle récurrence',
+        unpaidRecurringLabel: 'Non payées',
+        postponedRecurringLabel: 'Reportées',
+        paidRecurringLabel: 'Payées ce mois',
+        activeRecurringCount: 'Nombre de charges',
+        savingsGoalCardTitle: 'Objectif d’épargne mensuel',
+        savingsGoalCardSub: 'Définir l’objectif mensuel et suivre la progression',
+        monthlySavingsGoalInput: 'Objectif mensuel (DZD)',
+        addSavingsAmountInput: 'Ajouter un montant (DZD)',
+        saveGoalBtn: 'Enregistrer l’objectif',
+        addSavingsBtn: 'Ajouter à l’épargne',
+        goalProgressLabel: 'Progression de l’objectif mensuel',
+        savedThisMonthLabel: 'Épargné ce mois :',
+        targetLabel: 'Objectif :',
+        totalSavingsSummaryTitle: 'Épargne totale & historique',
+        totalSavingsSummarySub: 'Suivi cumulé de votre épargne',
+        reportsPageTitle: 'Rapports financiers & export',
+        reportsPageSub: 'Rapports journaliers, mensuels et annuels avec export',
+        exportCsvBtn: 'Export CSV',
+        exportJsonBtn: 'Sauvegarde JSON',
+        reportPeriodLabel: 'Période',
+        periodDaily: 'Journalier',
+        periodMonthly: 'Mensuel',
+        periodYearly: 'Annuel',
+        reportDateLabel: 'Date de référence',
+        reportSummaryMetric: 'Total dépenses période',
+        categoryBreakdownTitle: 'Répartition par catégorie',
+        reportDetailsListTitle: 'Détails des opérations',
+        settingsGeneralTitle: 'Paramètres salaire & budget',
+        settingsGeneralSub: 'Langue, devise, méthode de budget et jour de paie',
+        settingsLangLabel: 'Langue',
+        settingsCurrencyLabel: 'Devise principale',
+        settingsSalaryInput: 'Salaire mensuel de base (DZD)',
+        settingsPaydayInput: 'Jour de paie (1 - 31)',
+        settingsBudgetMethodLabel: 'Méthode de budget',
+        splitExpensesPct: 'Part dépenses (%)',
+        splitSavingsPct: 'Part épargne (%)',
+        splitCommitmentsPct: 'Part engagements (%)',
+        saveSettingsBtn: 'Enregistrer les paramètres',
+        settingsDataTitle: 'Données & sauvegarde',
+        settingsDataSub: 'Importer une sauvegarde ou réinitialiser',
+        importJsonLabel: 'Importer une sauvegarde (JSON)',
+        resetAllBtn: 'Réinitialiser',
+        editSalaryModalTitle: 'Modifier le salaire et le jour de paie',
+        addExtraIncomeModalTitle: 'Ajouter un revenu supplémentaire',
+        editExtraIncomeModalTitle: 'Modifier un revenu supplémentaire',
+        addExpenseModalTitle: 'Ajouter une dépense',
+        editExpenseModalTitle: 'Modifier la dépense',
+        addRecurringModalTitle: 'Nouvelle charge récurrente',
+        editRecurringModalTitle: 'Modifier la charge récurrente',
+        incomeSourceLabel: 'Source du revenu',
+        amountLabel: 'Montant (DZD)',
+        dateLabel: 'Date',
+        notesLabel: 'Notes',
+        categoryLabel: 'Catégorie',
+        recurringNameLabel: 'Titre (Loyer, électricité...)',
+        frequencyLabel: 'Fréquence',
+        freqWeekly: 'Hebdomadaire',
+        freqMonthly: 'Mensuel',
+        freqYearly: 'Annuel',
+        dueDateLabel: 'Date d’échéance',
+        statusLabel: 'Statut',
+        statusUnpaid: 'Non payé',
+        statusPostponed: 'Reporté',
+        statusPaid: 'Payé',
+        cancelBtn: 'Annuler',
+        saveBtn: 'Enregistrer',
+        editBtn: 'Modifier',
+        deleteBtn: 'Supprimer',
+        confirmPayBtn: 'Confirmer paiement',
+        postponeBtn: 'Reporter',
+        emptyData: 'Aucune donnée enregistrée pour le moment',
+        alertSafe: 'Votre budget est maîtrisé dans la zone sûre.',
+        alertWarn: 'Attention : vous approchez de la limite de votre budget mensuel.',
+        alertDanger: 'Alerte : budget dépassé ! Vérifiez vos dépenses et engagements.',
+        toastSaved: 'Enregistré avec succès',
+        toastDeleted: 'Supprimé avec succès',
+        toastPaidAndNext: 'Paiement confirmé, dépense ajoutée et prochaine échéance créée',
+        toastReset: 'Toutes les données ont été réinitialisées',
+        chartIncome: 'Revenus totaux',
+        chartExpenses: 'Dépenses',
+        chartSavings: 'Épargne mois',
+        chartCommitments: 'Charges dues'
+      }
+    };
+
+    function getDefaultState() {
+      return {
+        lang: 'ar',
+        salary: 0,
+        paydayDay: 1,
+        budgetMethod: 'remaining',
+        splitRatios: {
+          expenses: 50,
+          savings: 20,
+          commitments: 30
+        },
+        extraIncomes: [],
+        expenses: [],
+        recurring: [],
+        savings: {
+          monthlyGoal: 0,
+          entries: []
+        }
+      };
+    }
+
+    let state = loadState();
+    let charts = {
+      overview: null,
+      category: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          splitRatios: {
+            ...getDefaultState().splitRatios,
+            ...(parsed.splitRatios || {})
+          },
+          savings: {
+            ...getDefaultState().savings,
+            ...(parsed.savings || {})
+          },
+          extraIncomes: Array.isArray(parsed.extraIncomes) ? parsed.extraIncomes : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          recurring: Array.isArray(parsed.recurring) ? parsed.recurring : []
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function t(key) {
+      const langDict = I18N[state.lang] || I18N.ar;
+      return langDict[key] || I18N.ar[key] || key;
+    }
+
+    function formatDZD(num) {
+      const val = Number(num) || 0;
+      const formatted = Math.round(val).toLocaleString(state.lang === 'fr' ? 'fr-FR' : 'en-US');
+      return state.lang === 'fr' ? `${formatted} DZD` : `${formatted} د.ج`;
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId) || CATEGORIES[CATEGORIES.length - 1];
+      return state.lang === 'fr' ? found.fr : found.ar;
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function currentMonthKey() {
+      return todayISO().slice(0, 7);
+    }
+
+    function getDaysRemainingUntilPayday() {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const payday = Math.min(Math.max(Number(state.paydayDay) || 1, 1), 31);
+
+      const daysInCurrentMonth = new Date(startOfToday.getFullYear(), startOfToday.getMonth() + 1, 0).getDate();
+      let target = new Date(startOfToday.getFullYear(), startOfToday.getMonth(), Math.min(payday, daysInCurrentMonth));
+
+      if (target <= startOfToday) {
+        const nextMonthYear = startOfToday.getFullYear();
+        const nextMonth = startOfToday.getMonth() + 1;
+        const daysInNextMonth = new Date(nextMonthYear, nextMonth + 1, 0).getDate();
+        target = new Date(nextMonthYear, nextMonth, Math.min(payday, daysInNextMonth));
+      }
+
+      const diffMs = target - startOfToday;
+      const days = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)));
+      const dateStr = target.toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'ar-DZ', {
+        day: 'numeric',
+        month: 'long'
+      });
+      const weekdayStr = target.toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'ar-DZ', {
+        weekday: 'long'
+      });
+
+      return { days, dateStr, weekdayStr };
+    }
+
+    function computeFinancials() {
+      const monthKey = currentMonthKey();
+      const todayStr = todayISO();
+
+      const baseSalary = Number(state.salary) || 0;
+      const extraIncomeTotal = state.extraIncomes.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      const totalIncome = baseSalary + extraIncomeTotal;
+
+      const monthExpensesList = state.expenses.filter(e => (e.date || '').startsWith(monthKey));
+      const monthExpenses = monthExpensesList.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const todayExpenses = state.expenses
+        .filter(e => e.date === todayStr)
+        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+      const unpaidRecurringList = state.recurring.filter(r => r.status !== 'paid');
+      const unpaidCommitments = unpaidRecurringList.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const postponedCommitments = state.recurring
+        .filter(r => r.status === 'postponed')
+        .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const paidCommitmentsThisMonth = state.recurring
+        .filter(r => r.status === 'paid' && (r.lastPaidDate || '').startsWith(monthKey))
+        .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+
+      const monthSavings = state.savings.entries
+        .filter(s => (s.date || '').startsWith(monthKey))
+        .reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      const totalSavings = state.savings.entries.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+
+      const splitExpPct = Number(state.splitRatios.expenses) || 0;
+      const splitSavPct = Number(state.splitRatios.savings) || 0;
+      const splitComPct = Number(state.splitRatios.commitments) || 0;
+
+      const splitExpensesBudget = (totalIncome * splitExpPct) / 100;
+      const splitSavingsBudget = (totalIncome * splitSavPct) / 100;
+      const splitCommitmentsBudget = (totalIncome * splitComPct) / 100;
+
+      const remainingBalance =
+        state.budgetMethod === 'split'
+          ? splitExpensesBudget - monthExpenses
+          : totalIncome - monthExpenses - unpaidCommitments;
+
+      const { days, dateStr, weekdayStr } = getDaysRemainingUntilPayday();
+      const suggestedDaily = remainingBalance > 0 ? remainingBalance / days : 0;
+
+      const dayOfMonth = Math.max(1, new Date().getDate());
+      const avgDailySpend = monthExpenses / dayOfMonth;
+
+      const referencePool = state.budgetMethod === 'split' ? Math.max(splitExpensesBudget, 1) : Math.max(totalIncome, 1);
+      const remainingRatio = Math.max(0, Math.min(100, Math.round((remainingBalance / referencePool) * 100)));
+
+      return {
+        baseSalary,
+        extraIncomeTotal,
+        totalIncome,
+        monthExpenses,
+        todayExpenses,
+        monthExpensesList,
+        unpaidCommitments,
+        unpaidRecurringList,
+        postponedCommitments,
+        paidCommitmentsThisMonth,
+        monthSavings,
+        totalSavings,
+        splitExpensesBudget,
+        splitSavingsBudget,
+        splitCommitmentsBudget,
+        remainingBalance,
+        daysRemaining: days,
+        nextPaydayDateStr: dateStr,
+        nextPaydayWeekdayStr: weekdayStr,
+        suggestedDaily,
+        avgDailySpend,
+        remainingRatio
+      };
+    }
+
+    function applyTranslations() {
+      const isFr = state.lang === 'fr';
+      document.documentElement.lang = isFr ? 'fr' : 'ar';
+      document.documentElement.dir = isFr ? 'ltr' : 'rtl';
+      document.body.classList.toggle('lang-fr', isFr);
+      document.getElementById('langBadgeText').textContent = isFr ? 'AR' : 'FR';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      populateCategorySelects();
+      syncSettingsForm();
+    }
+
+    function populateCategorySelects() {
+      const filterSel = document.getElementById('expenseCategoryFilter');
+      const expCatSel = document.getElementById('expenseCategoryInput');
+      const recCatSel = document.getElementById('recurringCategoryInput');
+
+      const prevFilter = filterSel.value || 'all';
+      const prevExp = expCatSel.value || CATEGORIES[0].id;
+      const prevRec = recCatSel.value || CATEGORIES[0].id;
+
+      filterSel.innerHTML = `<option value="all">${t('allCategories')}</option>` +
+        CATEGORIES.map(c => `<option value="${c.id}">${getCategoryLabel(c.id)}</option>`).join('');
+      filterSel.value = prevFilter;
+
+      const catOptions = CATEGORIES.map(c => `<option value="${c.id}">${getCategoryLabel(c.id)}</option>`).join('');
+      expCatSel.innerHTML = catOptions;
+      expCatSel.value = prevExp;
+
+      recCatSel.innerHTML = catOptions;
+      recCatSel.value = prevRec;
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'fr' : 'ar';
+      persistState();
+      renderAll();
+    }
+
+    function toggleBudgetMethod() {
+      state.budgetMethod = state.budgetMethod === 'remaining' ? 'split' : 'remaining';
+      persistState();
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `page-${pageId}`);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      renderCharts();
+    }
+
+    function renderHome(fin) {
+      const modeName = state.budgetMethod === 'split' ? t('methodSplitName') : t('methodRemainingName');
+      document.getElementById('homeBudgetModeLabel').textContent = modeName;
+      document.getElementById('kpiBudgetMethodName').textContent = modeName;
+      document.getElementById('kpiBudgetMethodHint').textContent =
+        state.budgetMethod === 'split' ? t('methodSplitHint') : t('methodRemainingHint');
+
+      document.getElementById('homeTotalIncome').textContent = formatDZD(fin.totalIncome);
+      document.getElementById('homeBaseSalary').textContent = formatDZD(fin.baseSalary);
+      document.getElementById('homeExtraIncome').textContent = `+${formatDZD(fin.extraIncomeTotal)}`;
+      document.getElementById('homeNextPayday').textContent = fin.nextPaydayDateStr;
+      document.getElementById('homeDaysRemaining').textContent = `${fin.daysRemaining} ${t('daysSuffix')}`;
+      document.getElementById('homePaydayDayInfo').textContent = fin.nextPaydayWeekdayStr;
+
+      const remEl = document.getElementById('homeRemainingBalance');
+      remEl.textContent = formatDZD(fin.remainingBalance);
+      remEl.classList.remove('balance-safe', 'balance-warn', 'balance-danger');
+
+      const alertBanner = document.getElementById('smartAlertBanner');
+      const alertText = document.getElementById('smartAlertText');
+      const alertBadge = document.getElementById('smartAlertBadge');
+      alertBanner.classList.remove('safe', 'warn', 'danger');
+
+      if (fin.remainingBalance < 0) {
+        remEl.classList.add('balance-danger');
+        alertBanner.classList.add('danger');
+        alertText.textContent = t('alertDanger');
+        alertBadge.className = 'badge badge-unpaid';
+        alertBadge.textContent = `${fin.remainingRatio}%`;
+      } else if (fin.remainingRatio <= 20 && fin.totalIncome > 0) {
+        remEl.classList.add('balance-warn');
+        alertBanner.classList.add('warn');
+        alertText.textContent = t('alertWarn');
+        alertBadge.className = 'badge badge-postponed';
+        alertBadge.textContent = `${fin.remainingRatio}%`;
+      } else {
+        remEl.classList.add('balance-safe');
+        alertBanner.classList.add('safe');
+        alertText.textContent = t('alertSafe');
+        alertBadge.className = 'badge badge-paid';
+        alertBadge.textContent = `${fin.remainingRatio}%`;
+      }
+
+      document.getElementById('homeRemainingRatioBadge').textContent = `${fin.remainingRatio}%`;
+      document.getElementById('homeBalanceFormulaLabel').textContent =
+        state.budgetMethod === 'split' ? t('formulaSplit') : t('formulaRemaining');
+
+      const chipsEl = document.getElementById('homeMethodBreakdownChips');
+      if (state.budgetMethod === 'split') {
+        chipsEl.innerHTML = `
+          <div class="meta-chip"><span>${t('splitAllocationChip')}</span><strong class="tabular-nums">${formatDZD(fin.splitExpensesBudget)}</strong></div>
+          <div class="meta-chip"><span>${t('splitSavingsChip')}</span><strong class="tabular-nums">${formatDZD(fin.splitSavingsBudget)}</strong></div>
+          <div class="meta-chip"><span>${t('splitCommitmentsChip')}</span><strong class="tabular-nums">${formatDZD(fin.splitCommitmentsBudget)}</strong></div>
+        `;
+      } else {
+        chipsEl.innerHTML = `
+          <div class="meta-chip"><span>${t('monthExpensesKpi')}:</span><strong class="tabular-nums">${formatDZD(fin.monthExpenses)}</strong></div>
+          <div class="meta-chip"><span>${t('upcomingCommitmentsKpi')}:</span><strong class="tabular-nums">${formatDZD(fin.unpaidCommitments)}</strong></div>
+        `;
+      }
+
+      document.getElementById('homeSuggestedDaily').textContent = formatDZD(fin.suggestedDaily);
+      document.getElementById('homeAvgDailySpend').textContent = formatDZD(fin.avgDailySpend);
+
+      document.getElementById('kpiMonthExpenses').textContent = formatDZD(fin.monthExpenses);
+      document.getElementById('kpiTodayExpenses').textContent = formatDZD(fin.todayExpenses);
+      document.getElementById('kpiMonthSavings').textContent = formatDZD(fin.monthSavings);
+      document.getElementById('kpiTotalSavings').textContent = formatDZD(fin.totalSavings);
+      document.getElementById('kpiUnpaidCommitments').textContent = formatDZD(fin.unpaidCommitments);
+      document.getElementById('kpiUnpaidCount').textContent = String(fin.unpaidRecurringList.length);
+
+      // Render Extra Incomes on Home
+      const extraListEl = document.getElementById('homeExtraIncomesList');
+      if (!state.extraIncomes.length) {
+        extraListEl.innerHTML = `<div class="empty-state">${t('emptyData')}</div>`;
+      } else {
+        extraListEl.innerHTML = state.extraIncomes
+          .map(inc => `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">${escapeHtml(inc.title)}</div>
+                <div class="item-meta">
+                  <span class="tabular-nums" style="color:var(--gold-light); font-weight:800;">+${formatDZD(inc.amount)}</span>
+                  <span>${inc.date || ''}</span>
+                  ${inc.note ? `<span>${escapeHtml(inc.note)}</span>` : ''}
+                </div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="icon-btn" onclick="openExtraIncomeModal('${inc.id}')">${t('editBtn')}</button>
+                <button type="button" class="icon-btn danger" onclick="deleteExtraIncome('${inc.id}')">${t('deleteBtn')}</button>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      // Render Recent Expenses on Home
+      const recentEl = document.getElementById('homeRecentExpensesList');
+      const sortedExp = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+      if (!sortedExp.length) {
+        recentEl.innerHTML = `<div class="empty-state">${t('emptyData')}</div>`;
+      } else {
+        recentEl.innerHTML = sortedExp
+          .map(exp => `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">
+                  <span class="badge badge-cat">${getCategoryLabel(exp.category)}</span>
+                  <span class="tabular-nums" style="margin-inline-start:6px; color:#fca5a5;">-${formatDZD(exp.amount)}</span>
+                </div>
+                <div class="item-meta">
+                  <span>${exp.date || ''}</span>
+                  ${exp.note ? `<span>${escapeHtml(exp.note)}</span>` : ''}
+                </div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="icon-btn" onclick="openExpenseModal('${exp.id}')">${t('editBtn')}</button>
+              </div>
+            </div>
+          `).join('');
+      }
+    }
+
+    function renderExpensesPage(fin) {
+      const searchVal = (document.getElementById('expenseSearchInput').value || '').trim().toLowerCase();
+      const catVal = document.getElementById('expenseCategoryFilter').value || 'all';
+
+      document.getElementById('expPageMonthTotal').textContent = formatDZD(fin.monthExpenses);
+      document.getElementById('expPageTodayTotal').textContent = formatDZD(fin.todayExpenses);
+
+      const filtered = state.expenses
+        .filter(e => {
+          const matchCat = catVal === 'all' || e.category === catVal;
+          const matchSearch =
+            !searchVal ||
+            (e.note || '').toLowerCase().includes(searchVal) ||
+            getCategoryLabel(e.category).toLowerCase().includes(searchVal);
+          return matchCat && matchSearch;
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const filteredSum = filtered.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+      document.getElementById('expPageCount').textContent = String(filtered.length);
+      document.getElementById('expPageFilteredSum').textContent = formatDZD(filteredSum);
+
+      const listEl = document.getElementById('expensesFullList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">${t('emptyData')}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(exp => `
+          <div class="item-row">
+            <div class="item-main">
+              <div class="item-title">
+                <span class="badge badge-cat">${getCategoryLabel(exp.category)}</span>
+                <span class="tabular-nums" style="margin-inline-start:8px; color:var(--gold-light); font-size:0.95rem;">${formatDZD(exp.amount)}</span>
+              </div>
+              <div class="item-meta">
+                <span>${exp.date || ''}</span>
+                ${exp.note ? `<span>${escapeHtml(exp.note)}</span>` : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="icon-btn" onclick="openExpenseModal('${exp.id}')">${t('editBtn')}</button>
+              <button type="button" class="icon-btn danger" onclick="deleteExpense('${exp.id}')">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function renderRecurringPage(fin) {
+      document.getElementById('recUnpaidTotal').textContent = formatDZD(fin.unpaidCommitments);
+      document.getElementById('recPostponedTotal').textContent = formatDZD(fin.postponedCommitments);
+      document.getElementById('recPaidTotal').textContent = formatDZD(fin.paidCommitmentsThisMonth);
+      document.getElementById('recCountTotal').textContent = String(state.recurring.length);
+
+      const listEl = document.getElementById('recurringList');
+      if (!state.recurring.length) {
+        listEl.innerHTML = `<div class="empty-state">${t('emptyData')}</div>`;
+        return;
+      }
+
+      const freqMap = {
+        weekly: t('freqWeekly'),
+        monthly: t('freqMonthly'),
+        yearly: t('freqYearly')
+      };
+
+      const statusBadge = status => {
+        if (status === 'paid') return `<span class="badge badge-paid">${t('statusPaid')}</span>`;
+        if (status === 'postponed') return `<span class="badge badge-postponed">${t('statusPostponed')}</span>`;
+        return `<span class="badge badge-unpaid">${t('statusUnpaid')}</span>`;
+      };
+
+      listEl.innerHTML = state.recurring
+        .map(rec => `
+          <div class="item-row">
+            <div class="item-main">
+              <div class="item-title">
+                ${escapeHtml(rec.title)}
+                <span class="tabular-nums" style="margin-inline-start:8px; color:var(--gold-light);">${formatDZD(rec.amount)}</span>
+                <span style="margin-inline-start:6px;">${statusBadge(rec.status)}</span>
+              </div>
+              <div class="item-meta">
+                <span>${getCategoryLabel(rec.category)}</span>
+                <span>${freqMap[rec.frequency] || freqMap.monthly}</span>
+                <span>${t('dueDateLabel')}: ${rec.dueDate || ''}</span>
+              </div>
+            </div>
+            <div class="item-actions">
+              ${rec.status !== 'paid' ? `
+                <button type="button" class="icon-btn success" onclick="confirmRecurringPayment('${rec.id}')">${t('confirmPayBtn')}</button>
+                <button type="button" class="icon-btn" onclick="postponeRecurring('${rec.id}')">${t('postponeBtn')}</button>
+              ` : ''}
+              <button type="button" class="icon-btn" onclick="openRecurringModal('${rec.id}')">${t('editBtn')}</button>
+              <button type="button" class="icon-btn danger" onclick="deleteRecurring('${rec.id}')">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function renderSavingsPage(fin) {
+      const goal = Number(state.savings.monthlyGoal) || 0;
+      document.getElementById('savingsGoalInput').value = goal > 0 ? goal : '';
+      const pct = goal > 0 ? Math.min(100, Math.round((fin.monthSavings / goal) * 100)) : 0;
+
+      document.getElementById('savingsProgressPercent').textContent = `${pct}%`;
+      document.getElementById('savingsProgressBar').style.width = `${pct}%`;
+      document.getElementById('savingsMonthSavedText').textContent = formatDZD(fin.monthSavings);
+      document.getElementById('savingsGoalTargetText').textContent = formatDZD(goal);
+      document.getElementById('savingsGrandTotal').textContent = formatDZD(fin.totalSavings);
+
+      const entriesEl = document.getElementById('savingsEntriesList');
+      if (!state.savings.entries.length) {
+        entriesEl.innerHTML = `<div class="empty-state">${t('emptyData')}</div>`;
+        return;
+      }
+
+      entriesEl.innerHTML = [...state.savings.entries]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .map(entry => `
+          <div class="item-row">
+            <div class="item-main">
+              <div class="item-title tabular-nums" style="color:var(--gold-light);">+${formatDZD(entry.amount)}</div>
+              <div class="item-meta">
+                <span>${entry.date || ''}</span>
+                ${entry.note ? `<span>${escapeHtml(entry.note)}</span>` : ''}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="icon-btn danger" onclick="deleteSavingsEntry('${entry.id}')">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function getFilteredReportExpenses() {
+      const period = document.getElementById('reportPeriodSelect').value || 'monthly';
+      const refDate = document.getElementById('reportDateInput').value || todayISO();
+
+      return state.expenses.filter(exp => {
+        if (!exp.date) return false;
+        if (period === 'daily') return exp.date === refDate;
+        if (period === 'yearly') return exp.date.slice(0, 4) === refDate.slice(0, 4);
+        return exp.date.slice(0, 7) === refDate.slice(0, 7);
+      });
+    }
+
+    function renderReportsPage() {
+      const dateInput = document.getElementById('reportDateInput');
+      if (!dateInput.value) dateInput.value = todayISO();
+
+      const items = getFilteredReportExpenses();
+      const total = items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      document.getElementById('reportPeriodExpensesTotal').textContent = formatDZD(total);
+
+      const listEl = document.getElementById('reportTransactionsList');
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state">${t('emptyData')}</div>`;
+      } else {
+        listEl.innerHTML = items
+          .map(exp => `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">
+                  <span class="badge badge-cat">${getCategoryLabel(exp.category)}</span>
+                  <span class="tabular-nums" style="margin-inline-start:8px; color:var(--gold-light);">${formatDZD(exp.amount)}</span>
+                </div>
+                <div class="item-meta">
+                  <span>${exp.date || ''}</span>
+                  ${exp.note ? `<span>${escapeHtml(exp.note)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      renderCategoryChart(items);
+    }
+
+    function syncSettingsForm() {
+      document.getElementById('settingsLangSelect').value = state.lang;
+      document.getElementById('settingsSalaryInput').value = state.salary > 0 ? state.salary : '';
+      document.getElementById('settingsPaydayInput').value = state.paydayDay || 1;
+      document.getElementById('settingsBudgetMethodSelect').value = state.budgetMethod;
+      document.getElementById('splitExpensesInput').value = state.splitRatios.expenses;
+      document.getElementById('splitSavingsInput').value = state.splitRatios.savings;
+      document.getElementById('splitCommitmentsInput').value = state.splitRatios.commitments;
+      toggleSplitInputsVisibility();
+    }
+
+    function toggleSplitInputsVisibility() {
+      const method = document.getElementById('settingsBudgetMethodSelect').value;
+      document.getElementById('splitRatiosBox').style.display = method === 'split' ? 'grid' : 'none';
+    }
+
+    function applySettingsFromForm() {
+      state.lang = document.getElementById('settingsLangSelect').value === 'fr' ? 'fr' : 'ar';
+      const salVal = Number(document.getElementById('settingsSalaryInput').value);
+      state.salary = Number.isFinite(salVal) && salVal >= 0 ? salVal : 0;
+
+      const dayVal = Number(document.getElementById('settingsPaydayInput').value);
+      state.paydayDay = Number.isFinite(dayVal) && dayVal >= 1 && dayVal <= 31 ? Math.round(dayVal) : 1;
+
+      state.budgetMethod = document.getElementById('settingsBudgetMethodSelect').value === 'split' ? 'split' : 'remaining';
+
+      state.splitRatios = {
+        expenses: Math.max(0, Math.min(100, Number(document.getElementById('splitExpensesInput').value) || 0)),
+        savings: Math.max(0, Math.min(100, Number(document.getElementById('splitSavingsInput').value) || 0)),
+        commitments: Math.max(0, Math.min(100, Number(document.getElementById('splitCommitmentsInput').value) || 0))
+      };
+
+      persistState();
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    /* Modals & CRUD */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    function openSalaryModal() {
+      document.getElementById('modalSalaryInput').value = state.salary > 0 ? state.salary : '';
+      document.getElementById('modalPaydayInput').value = state.paydayDay || 1;
+      openModal('salaryModal');
+    }
+
+    function saveSalaryModal(event) {
+      event.preventDefault();
+      const sal = Number(document.getElementById('modalSalaryInput').value);
+      const day = Number(document.getElementById('modalPaydayInput').value);
+      state.salary = Number.isFinite(sal) && sal >= 0 ? sal : 0;
+      state.paydayDay = Number.isFinite(day) && day >= 1 && day <= 31 ? Math.round(day) : 1;
+      persistState();
+      closeModal('salaryModal');
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function openExtraIncomeModal(editId = null) {
+      const editItem = editId ? state.extraIncomes.find(x => x.id === editId) : null;
+      document.getElementById('extraIncomeModalTitle').textContent = editItem
+        ? t('editExtraIncomeModalTitle')
+        : t('addExtraIncomeModalTitle');
+      document.getElementById('extraIncomeEditId').value = editItem ? editItem.id : '';
+      document.getElementById('extraIncomeTitleInput').value = editItem ? editItem.title : '';
+      document.getElementById('extraIncomeAmountInput').value = editItem ? editItem.amount : '';
+      document.getElementById('extraIncomeDateInput').value = editItem ? editItem.date : todayISO();
+      document.getElementById('extraIncomeNoteInput').value = editItem ? (editItem.note || '') : '';
+      openModal('extraIncomeModal');
+    }
+
+    function saveExtraIncomeModal(event) {
+      event.preventDefault();
+      const id = document.getElementById('extraIncomeEditId').value;
+      const title = document.getElementById('extraIncomeTitleInput').value.trim();
+      const amount = Number(document.getElementById('extraIncomeAmountInput').value);
+      const date = document.getElementById('extraIncomeDateInput').value || todayISO();
+      const note = document.getElementById('extraIncomeNoteInput').value.trim();
+
+      if (!title || !(amount > 0)) return;
+
+      if (id) {
+        const idx = state.extraIncomes.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          state.extraIncomes[idx] = { ...state.extraIncomes[idx], title, amount, date, note };
+        }
+      } else {
+        state.extraIncomes.push({
+          id: `inc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          amount,
+          date,
+          note
+        });
+      }
+
+      persistState();
+      closeModal('extraIncomeModal');
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function deleteExtraIncome(id) {
+      state.extraIncomes = state.extraIncomes.filter(x => x.id !== id);
+      persistState();
+      renderAll();
+      showToast(t('toastDeleted'));
+    }
+
+    function openExpenseModal(editId = null) {
+      populateCategorySelects();
+      const editExp = editId ? state.expenses.find(x => x.id === editId) : null;
+      document.getElementById('expenseModalTitle').textContent = editExp
+        ? t('editExpenseModalTitle')
+        : t('addExpenseModalTitle');
+      document.getElementById('expenseEditId').value = editExp ? editExp.id : '';
+      document.getElementById('expenseAmountInput').value = editExp ? editExp.amount : '';
+      document.getElementById('expenseCategoryInput').value = editExp ? editExp.category : CATEGORIES[0].id;
+      document.getElementById('expenseDateInput').value = editExp ? editExp.date : todayISO();
+      document.getElementById('expenseNoteInput').value = editExp ? (editExp.note || '') : '';
+      openModal('expenseModal');
+    }
+
+    function saveExpenseModal(event) {
+      event.preventDefault();
+      const id = document.getElementById('expenseEditId').value;
+      const amount = Number(document.getElementById('expenseAmountInput').value);
+      const category = document.getElementById('expenseCategoryInput').value;
+      const date = document.getElementById('expenseDateInput').value || todayISO();
+      const note = document.getElementById('expenseNoteInput').value.trim();
+
+      if (!(amount > 0)) return;
+
+      if (id) {
+        const idx = state.expenses.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          state.expenses[idx] = { ...state.expenses[idx], amount, category, date, note };
+        }
+      } else {
+        state.expenses.push({
+          id: `exp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          amount,
+          category,
+          date,
+          note
+        });
+      }
+
+      persistState();
+      closeModal('expenseModal');
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      persistState();
+      renderAll();
+      showToast(t('toastDeleted'));
+    }
+
+    function openRecurringModal(editId = null) {
+      populateCategorySelects();
+      const editRec = editId ? state.recurring.find(x => x.id === editId) : null;
+      document.getElementById('recurringModalTitle').textContent = editRec
+        ? t('editRecurringModalTitle')
+        : t('addRecurringModalTitle');
+      document.getElementById('recurringEditId').value = editRec ? editRec.id : '';
+      document.getElementById('recurringTitleInput').value = editRec ? editRec.title : '';
+      document.getElementById('recurringAmountInput').value = editRec ? editRec.amount : '';
+      document.getElementById('recurringCategoryInput').value = editRec ? editRec.category : 'housing';
+      document.getElementById('recurringFrequencyInput').value = editRec ? editRec.frequency : 'monthly';
+      document.getElementById('recurringDueDateInput').value = editRec ? editRec.dueDate : todayISO();
+      document.getElementById('recurringStatusInput').value = editRec ? editRec.status : 'unpaid';
+      openModal('recurringModal');
+    }
+
+    function saveRecurringModal(event) {
+      event.preventDefault();
+      const id = document.getElementById('recurringEditId').value;
+      const title = document.getElementById('recurringTitleInput').value.trim();
+      const amount = Number(document.getElementById('recurringAmountInput').value);
+      const category = document.getElementById('recurringCategoryInput').value;
+      const frequency = document.getElementById('recurringFrequencyInput').value;
+      const dueDate = document.getElementById('recurringDueDateInput').value || todayISO();
+      const status = document.getElementById('recurringStatusInput').value;
+
+      if (!title || !(amount > 0)) return;
+
+      if (id) {
+        const idx = state.recurring.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          state.recurring[idx] = { ...state.recurring[idx], title, amount, category, frequency, dueDate, status };
+        }
+      } else {
+        state.recurring.push({
+          id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          amount,
+          category,
+          frequency,
+          dueDate,
+          status
+        });
+      }
+
+      persistState();
+      closeModal('recurringModal');
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function advanceDateByFrequency(dateStr, frequency) {
+      const parts = (dateStr || todayISO()).split('-').map(Number);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      if (frequency === 'weekly') {
+        dt.setDate(dt.getDate() + 7);
+      } else if (frequency === 'yearly') {
+        dt.setFullYear(dt.getFullYear() + 1);
+      } else {
+        dt.setMonth(dt.getMonth() + 1);
+      }
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function confirmRecurringPayment(id) {
+      const idx = state.recurring.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const rec = state.recurring[idx];
+      const paidDate = todayISO();
+
+      // Record in actual expenses only after payment confirmation
+      state.expenses.push({
+        id: `exp_rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        amount: Number(rec.amount) || 0,
+        category: rec.category || 'other',
+        date: paidDate,
+        note: rec.title
+      });
+
+      state.recurring[idx] = {
+        ...rec,
+        status: 'paid',
+        lastPaidDate: paidDate
+      };
+
+      const nextDueDate = advanceDateByFrequency(rec.dueDate || paidDate, rec.frequency);
+      const alreadyExists = state.recurring.some(
+        x => x.title === rec.title && x.dueDate === nextDueDate && x.status !== 'paid'
+      );
+
+      if (!alreadyExists) {
+        state.recurring.push({
+          id: `rec_next_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title: rec.title,
+          amount: Number(rec.amount) || 0,
+          category: rec.category || 'other',
+          frequency: rec.frequency || 'monthly',
+          dueDate: nextDueDate,
+          status: 'unpaid'
+        });
+      }
+
+      persistState();
+      renderAll();
+      showToast(t('toastPaidAndNext'));
+    }
+
+    function postponeRecurring(id) {
+      const idx = state.recurring.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      state.recurring[idx].status = 'postponed';
+      persistState();
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function deleteRecurring(id) {
+      state.recurring = state.recurring.filter(r => r.id !== id);
+      persistState();
+      renderAll();
+      showToast(t('toastDeleted'));
+    }
+
+    function saveMonthlySavingsGoal() {
+      const goal = Number(document.getElementById('savingsGoalInput').value);
+      state.savings.monthlyGoal = Number.isFinite(goal) && goal >= 0 ? goal : 0;
+      persistState();
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function addSavingsContribution() {
+      const amt = Number(document.getElementById('savingsAddInput').value);
+      if (!(amt > 0)) return;
+      state.savings.entries.push({
+        id: `sav_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        amount: amt,
+        date: todayISO(),
+        note: ''
+      });
+      document.getElementById('savingsAddInput').value = '';
+      persistState();
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function deleteSavingsEntry(id) {
+      state.savings.entries = state.savings.entries.filter(s => s.id !== id);
+      persistState();
+      renderAll();
+      showToast(t('toastDeleted'));
+    }
+
+    /* Charts */
+    function renderCharts() {
+      const fin = computeFinancials();
+      renderOverviewChart(fin);
+      const items = getFilteredReportExpenses();
+      renderCategoryChart(items);
+    }
+
+    function renderOverviewChart(fin) {
+      const ctx = document.getElementById('homeOverviewChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      const values = [
+        fin.totalIncome,
+        fin.monthExpenses,
+        fin.monthSavings,
+        fin.unpaidCommitments
+      ];
+      const maxVal = Math.max(...values, 0);
+      const suggestedMax = maxVal === 0 ? 50000 : Math.ceil((maxVal * 1.15) / 5000) * 5000;
+      const stepSize = maxVal === 0 ? 10000 : Math.max(1000, Math.round(suggestedMax / 5));
+
+      if (charts.overview) charts.overview.destroy();
+
+      charts.overview = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            t('chartIncome'),
+            t('chartExpenses'),
+            t('chartSavings'),
+            t('chartCommitments')
+          ],
+          datasets: [{
+            data: values,
+            backgroundColor: [
+              'rgba(212, 175, 55, 0.78)',
+              'rgba(239, 68, 68, 0.72)',
+              'rgba(34, 197, 94, 0.72)',
+              'rgba(245, 158, 11, 0.72)'
+            ],
+            borderColor: ['#f0d575', '#f87171', '#4ade80', '#fbbf24'],
+            borderWidth: 1.5,
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              ticks: {
+                color: '#b7c2ba',
+                font: { family: state.lang === 'fr' ? 'Plus Jakarta Sans' : 'Cairo', size: 11, weight: '700' },
+                maxRotation: 25,
+                minRotation: 0
+              },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax,
+              ticks: {
+                color: '#9aa8a0',
+                stepSize,
+                font: { family: 'Cairo', size: 11 },
+                callback: val => Number(val).toLocaleString('en-US')
+              },
+              grid: { color: 'rgba(255, 255, 255, 0.06)' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCategoryChart(items) {
+      const ctx = document.getElementById('reportsCategoryChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      const totalsByCat = CATEGORIES.map(cat =>
+        items
+          .filter(item => item.category === cat.id)
+          .reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
+      );
+
+      if (charts.category) charts.category.destroy();
+
+      charts.category = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: CATEGORIES.map(c => getCategoryLabel(c.id)),
+          datasets: [{
+            data: totalsByCat,
+            backgroundColor: [
+              '#d4af37', '#22c55e', '#38bdf8', '#f59e0b',
+              '#a855f7', '#ef4444', '#14b8a6', '#f97316', '#94a3b8'
+            ],
+            borderColor: '#0e1c15',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#d8e0da',
+                font: { family: state.lang === 'fr' ? 'Plus Jakarta Sans' : 'Cairo', size: 11 },
+                boxWidth: 12
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* Export & Import */
+    function exportReportCSV() {
+      const items = getFilteredReportExpenses();
+      const rows = [
+        ['Date', 'Category', 'Amount (DZD)', 'Note'],
+        ...items.map(i => [i.date || '', getCategoryLabel(i.category), i.amount || 0, (i.note || '').replaceAll(',', ' ')])
+      ];
+      const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `shahriyati-report-${todayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `shahriyati-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = {
+            ...getDefaultState(),
+            ...parsed,
+            splitRatios: {
+              ...getDefaultState().splitRatios,
+              ...(parsed.splitRatios || {})
+            },
+            savings: {
+              ...getDefaultState().savings,
+              ...(parsed.savings || {})
+            }
+          };
+          persistState();
+          renderAll();
+          showToast(t('toastSaved'));
+        } catch (err) {
+          showToast('JSON Error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      state = getDefaultState();
+      persistState();
+      renderAll();
+      showToast(t('toastReset'));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function renderAll() {
+      applyTranslations();
+      const fin = computeFinancials();
+      renderHome(fin);
+      renderExpensesPage(fin);
+      renderRecurringPage(fin);
+      renderSavingsPage(fin);
+      renderReportsPage();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('reportDateInput').value = todayISO();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
